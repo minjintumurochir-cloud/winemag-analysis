@@ -1,0 +1,603 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyP4GULRdwJ2aiZsvPA+gUZp",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/minjintumurochir-cloud/winemag-analysis/blob/main/Winemag_Analysis.html\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Check what files are in your folder\n",
+        "import os\n",
+        "print(\"Files in current directory:\")\n",
+        "print(os.listdir())\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "WPPWyCKGC5Bk",
+        "outputId": "e21b7343-826c-4944-8eca-45093e747889"
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Files in current directory:\n",
+            "['.config', 'sample_data']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "import numpy as np\n",
+        "import matplotlib.pyplot as plt\n",
+        "import seaborn as sns\n",
+        "\n",
+        "print(\"✓ Libraries loaded successfully!\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "LRjasVuBDFE0",
+        "outputId": "bbaa2ec7-04d3-4009-f23c-a7e16bb9658c"
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "✓ Libraries loaded successfully!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Load the dataset with correct filename\n",
+        "df = pd.read_csv('winemag-data-130k-v2.csv')\n",
+        "\n",
+        "print(f\"✓ Dataset loaded successfully!\")\n",
+        "print(f\"Shape: {df.shape[0]:,} rows × {df.shape[1]} columns\")\n",
+        "print(\"\\nFirst 5 rows:\")\n",
+        "df.head()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 571
+        },
+        "id": "EnPfe8n1DIDP",
+        "outputId": "ca5555f6-310a-47c1-fe88-f42bcc506d07"
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "error",
+          "ename": "FileNotFoundError",
+          "evalue": "[Errno 2] No such file or directory: 'winemag-data-130k-v2.csv'",
+          "traceback": [
+            "\u001b[0;31m---------------------------------------------------------------------------\u001b[0m",
+            "\u001b[0;31mFileNotFoundError\u001b[0m                         Traceback (most recent call last)",
+            "\u001b[0;32m/tmp/ipython-input-4032401980.py\u001b[0m in \u001b[0;36m<cell line: 0>\u001b[0;34m()\u001b[0m\n\u001b[1;32m      1\u001b[0m \u001b[0;31m# Load the dataset with correct filename\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m----> 2\u001b[0;31m \u001b[0mdf\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mpd\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mread_csv\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m'winemag-data-130k-v2.csv'\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m      3\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m      4\u001b[0m \u001b[0mprint\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34mf\"✓ Dataset loaded successfully!\"\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m      5\u001b[0m \u001b[0mprint\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34mf\"Shape: {df.shape[0]:,} rows × {df.shape[1]} columns\"\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.12/dist-packages/pandas/io/parsers/readers.py\u001b[0m in \u001b[0;36mread_csv\u001b[0;34m(filepath_or_buffer, sep, delimiter, header, names, index_col, usecols, dtype, engine, converters, true_values, false_values, skipinitialspace, skiprows, skipfooter, nrows, na_values, keep_default_na, na_filter, verbose, skip_blank_lines, parse_dates, infer_datetime_format, keep_date_col, date_parser, date_format, dayfirst, cache_dates, iterator, chunksize, compression, thousands, decimal, lineterminator, quotechar, quoting, doublequote, escapechar, comment, encoding, encoding_errors, dialect, on_bad_lines, delim_whitespace, low_memory, memory_map, float_precision, storage_options, dtype_backend)\u001b[0m\n\u001b[1;32m   1024\u001b[0m     \u001b[0mkwds\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mupdate\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mkwds_defaults\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m   1025\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m-> 1026\u001b[0;31m     \u001b[0;32mreturn\u001b[0m \u001b[0m_read\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mfilepath_or_buffer\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mkwds\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m   1027\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m   1028\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.12/dist-packages/pandas/io/parsers/readers.py\u001b[0m in \u001b[0;36m_read\u001b[0;34m(filepath_or_buffer, kwds)\u001b[0m\n\u001b[1;32m    618\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    619\u001b[0m     \u001b[0;31m# Create the parser.\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m--> 620\u001b[0;31m     \u001b[0mparser\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mTextFileReader\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mfilepath_or_buffer\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0;34m**\u001b[0m\u001b[0mkwds\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m    621\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    622\u001b[0m     \u001b[0;32mif\u001b[0m \u001b[0mchunksize\u001b[0m \u001b[0;32mor\u001b[0m \u001b[0miterator\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.12/dist-packages/pandas/io/parsers/readers.py\u001b[0m in \u001b[0;36m__init__\u001b[0;34m(self, f, engine, **kwds)\u001b[0m\n\u001b[1;32m   1618\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m   1619\u001b[0m         \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mhandles\u001b[0m\u001b[0;34m:\u001b[0m \u001b[0mIOHandles\u001b[0m \u001b[0;34m|\u001b[0m \u001b[0;32mNone\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0;32mNone\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m-> 1620\u001b[0;31m         \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0m_engine\u001b[0m \u001b[0;34m=\u001b[0m \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0m_make_engine\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mf\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mself\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mengine\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m   1621\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m   1622\u001b[0m     \u001b[0;32mdef\u001b[0m \u001b[0mclose\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mself\u001b[0m\u001b[0;34m)\u001b[0m \u001b[0;34m->\u001b[0m \u001b[0;32mNone\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.12/dist-packages/pandas/io/parsers/readers.py\u001b[0m in \u001b[0;36m_make_engine\u001b[0;34m(self, f, engine)\u001b[0m\n\u001b[1;32m   1878\u001b[0m                 \u001b[0;32mif\u001b[0m \u001b[0;34m\"b\"\u001b[0m \u001b[0;32mnot\u001b[0m \u001b[0;32min\u001b[0m \u001b[0mmode\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m   1879\u001b[0m                     \u001b[0mmode\u001b[0m \u001b[0;34m+=\u001b[0m \u001b[0;34m\"b\"\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m-> 1880\u001b[0;31m             self.handles = get_handle(\n\u001b[0m\u001b[1;32m   1881\u001b[0m                 \u001b[0mf\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m   1882\u001b[0m                 \u001b[0mmode\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.12/dist-packages/pandas/io/common.py\u001b[0m in \u001b[0;36mget_handle\u001b[0;34m(path_or_buf, mode, encoding, compression, memory_map, is_text, errors, storage_options)\u001b[0m\n\u001b[1;32m    871\u001b[0m         \u001b[0;32mif\u001b[0m \u001b[0mioargs\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mencoding\u001b[0m \u001b[0;32mand\u001b[0m \u001b[0;34m\"b\"\u001b[0m \u001b[0;32mnot\u001b[0m \u001b[0;32min\u001b[0m \u001b[0mioargs\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mmode\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    872\u001b[0m             \u001b[0;31m# Encoding\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m--> 873\u001b[0;31m             handle = open(\n\u001b[0m\u001b[1;32m    874\u001b[0m                 \u001b[0mhandle\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    875\u001b[0m                 \u001b[0mioargs\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mmode\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;31mFileNotFoundError\u001b[0m: [Errno 2] No such file or directory: 'winemag-data-130k-v2.csv'"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# QUESTION 1: How many countries?\n",
+        "print(\"=\"*70)\n",
+        "print(\"QUESTION 1: How many countries in winemag dataset?\")\n",
+        "print(\"=\"*70)\n",
+        "\n",
+        "num_countries = df['country'].nunique()\n",
+        "print(f\"\\n✓ ANSWER: {num_countries} countries\\n\")\n",
+        "\n",
+        "# Show distribution\n",
+        "countries_count = df['country'].value_counts()\n",
+        "print(\"\\nAll countries with wine counts:\")\n",
+        "print(countries_count)"
+      ],
+      "metadata": {
+        "id": "ctpUfkhMDKlM"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# QUESTION 2: Top 10 most diverse countries\n",
+        "print(\"\\n\" + \"=\"*70)\n",
+        "print(\"QUESTION 2: Top 10 countries with most diverse wines\")\n",
+        "print(\"=\"*70)\n",
+        "\n",
+        "# Calculate diversity metrics\n",
+        "diversity_df = df.groupby('country').agg({\n",
+        "    'description': 'nunique',\n",
+        "    'variety': 'nunique',\n",
+        "    'title': 'count'\n",
+        "}).reset_index()\n",
+        "\n",
+        "diversity_df.columns = ['Country', 'Unique_Descriptions', 'Unique_Varieties', 'Total_Wines']\n",
+        "\n",
+        "# Sort by unique descriptions (diversity measure)\n",
+        "diversity_df = diversity_df.sort_values('Unique_Descriptions', ascending=False)\n",
+        "\n",
+        "# Get top 10\n",
+        "top10 = diversity_df.head(10)\n",
+        "\n",
+        "print(\"\\n✓ ANSWER: Top 10 Most Diverse Countries:\\n\")\n",
+        "print(top10.to_string(index=False))"
+      ],
+      "metadata": {
+        "id": "UtJZJvU2DPVX"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Create visualization\n",
+        "plt.figure(figsize=(12, 6))\n",
+        "colors = plt.cm.viridis(np.linspace(0.3, 0.9, len(top10)))\n",
+        "bars = plt.barh(top10['Country'], top10['Unique_Descriptions'], color=colors, edgecolor='black')\n",
+        "\n",
+        "plt.xlabel('Number of Unique Descriptions', fontsize=12, fontweight='bold')\n",
+        "plt.ylabel('Country', fontsize=12, fontweight='bold')\n",
+        "plt.title('Top 10 Countries by Wine Diversity\\n(Based on Unique Descriptions)',\n",
+        "          fontsize=14, fontweight='bold')\n",
+        "plt.gca().invert_yaxis()\n",
+        "\n",
+        "# Add value labels\n",
+        "for i, (bar, val) in enumerate(zip(bars, top10['Unique_Descriptions'])):\n",
+        "    plt.text(val + 200, i, f'{val:,}', va='center', fontsize=10, fontweight='bold')\n",
+        "\n",
+        "plt.tight_layout()\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "JSVysNdiDTDI"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Additional insight: Diversity Ratio\n",
+        "diversity_df['Diversity_Ratio'] = (\n",
+        "    diversity_df['Unique_Descriptions'] / diversity_df['Total_Wines']\n",
+        ").round(4)\n",
+        "\n",
+        "# Filter countries with at least 100 wines\n",
+        "significant = diversity_df[diversity_df['Total_Wines'] >= 100].sort_values('Diversity_Ratio', ascending=False)\n",
+        "\n",
+        "print(\"\\nAdditional Analysis: Diversity Ratio (min 100 wines)\")\n",
+        "print(\"=\"*70)\n",
+        "print(significant.head(10).to_string(index=False))"
+      ],
+      "metadata": {
+        "id": "Q9-Qu1EDDWzD"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Final Summary\n",
+        "print(\"\\n\" + \"=\"*70)\n",
+        "print(\"FINAL SUMMARY\")\n",
+        "print(\"=\"*70)\n",
+        "print(f\"\"\"\n",
+        "✓ QUESTION 1 ANSWER:\n",
+        "  Total countries in dataset: {num_countries}\n",
+        "  Total wine reviews: {len(df):,}\n",
+        "\n",
+        "✓ QUESTION 2 ANSWER - Top 10 Most Diverse Countries:\n",
+        "\"\"\")\n",
+        "\n",
+        "for idx, (_, row) in enumerate(top10.iterrows(), 1):\n",
+        "    print(f\"  {idx:2d}. {row['Country']:20s} - {row['Unique_Descriptions']:5,} unique descriptions ({row['Total_Wines']:,} wines)\")\n",
+        "\n",
+        "print(f\"\"\"\n",
+        "Key Insight:\n",
+        "  • Most diverse: {top10.iloc[0]['Country']} with {top10.iloc[0]['Unique_Descriptions']:,} unique descriptions\n",
+        "  • Diversity indicates variety and richness of wine production\n",
+        "\"\"\")\n",
+        "print(\"=\"*70)"
+      ],
+      "metadata": {
+        "id": "MkmpJwWCDZbA"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Download this notebook as HTML\n",
+        "!jupyter nbconvert --to html /content/*.ipynb --output winemag_analysis.html\n",
+        "\n",
+        "from google.colab import files\n",
+        "files.download('winemag_analysis.html')"
+      ],
+      "metadata": {
+        "id": "FkiFqJ4sDc2f"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Download notebook as HTML\n",
+        "from google.colab import files\n",
+        "import os\n",
+        "\n",
+        "# Get notebook name\n",
+        "notebook_name = 'Winemag_Analysis.html'\n",
+        "\n",
+        "# Convert to HTML\n",
+        "!jupyter nbconvert --to html *.ipynb --output {notebook_name}\n",
+        "\n",
+        "# Download\n",
+        "print(f\"Downloading {notebook_name}...\")\n",
+        "files.download(notebook_name)\n"
+      ],
+      "metadata": {
+        "id": "4ESXptiCD6DO"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Convert this notebook to HTML\n",
+        "!jupyter nbconvert --to html /content/*.ipynb --output winemag_analysis.html\n",
+        "\n",
+        "# Download it\n",
+        "from google.colab import files\n",
+        "import os\n",
+        "\n",
+        "# Find and download the HTML file\n",
+        "html_files = [f for f in os.listdir('/content') if f.endswith('.html')]\n",
+        "if html_files:\n",
+        "    print(f\"Downloading: {html_files[0]}\")\n",
+        "    files.download(html_files[0])\n",
+        "else:\n",
+        "    print(\"HTML file not created\")\n",
+        "```\n",
+        "\n",
+        "**Run this cell** - it will download `winemag_analysis.html` to your Mac.\n",
+        "\n",
+        "---\n",
+        "\n",
+        "### **Step 2: Upload HTML to GitHub**\n",
+        "\n",
+        "1. Go to: https://github.com/minjintumurochir-cloud/winemag-analysis\n",
+        "\n",
+        "2. Click **\"Add file\" → \"Upload files\"**\n",
+        "\n",
+        "3. **IMPORTANT:** Rename your file to **`index.html`** (drag the file, then rename it before uploading)\n",
+        "\n",
+        "4. Click **\"Commit changes\"**\n",
+        "\n",
+        "---\n",
+        "\n",
+        "### **Step 3: Enable GitHub Pages**\n",
+        "\n",
+        "1. In your repo, click **\"Settings\"** (top menu)\n",
+        "\n",
+        "2. Click **\"Pages\"** (left sidebar)\n",
+        "\n",
+        "3. Under **\"Branch\"**, select **\"main\"**\n",
+        "\n",
+        "4. Click **\"Save\"**\n",
+        "\n",
+        "5. You'll see a message: \"Your site is ready to be published at...\"\n",
+        "\n",
+        "---\n",
+        "\n",
+        "### **Step 4: Get Your HTML Link**\n",
+        "\n",
+        "Wait 1-2 minutes, then your HTML will be available at:\n",
+        "```\n",
+        "https://minjintumurochir-cloud.github.io/winemag-analysis/\n",
+        "```\n",
+        "\n",
+        "Or if you didn't name it `index.html`:\n",
+        "```\n",
+        "https://minjintumurochir-cloud.github.io/winemag-analysis/winemag_analysis.html"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 139
+        },
+        "id": "hIqg0rLIz5vd",
+        "outputId": "22e6071a-63bc-459b-eb79-a76a7744540f"
+      },
+      "execution_count": 8,
+      "outputs": [
+        {
+          "output_type": "error",
+          "ename": "SyntaxError",
+          "evalue": "invalid character '→' (U+2192) (ipython-input-850163886.py, line 25)",
+          "traceback": [
+            "\u001b[0;36m  File \u001b[0;32m\"/tmp/ipython-input-850163886.py\"\u001b[0;36m, line \u001b[0;32m25\u001b[0m\n\u001b[0;31m    2. Click **\"Add file\" → \"Upload files\"**\u001b[0m\n\u001b[0m                          ^\u001b[0m\n\u001b[0;31mSyntaxError\u001b[0m\u001b[0;31m:\u001b[0m invalid character '→' (U+2192)\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Convert this notebook to HTML\n",
+        "!jupyter nbconvert --to html /content/*.ipynb --output winemag_analysis.html\n",
+        "\n",
+        "# Download it\n",
+        "from google.colab import files\n",
+        "import os\n",
+        "\n",
+        "# Find and download the HTML file\n",
+        "html_files = [f for f in os.listdir('/content') if f.endswith('.html')]\n",
+        "if html_files:\n",
+        "    print(f\"Downloading: {html_files[0]}\")\n",
+        "    files.download(html_files[0])\n",
+        "else:\n",
+        "    print(\"HTML file not created\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "PyUedzwy1Eoh",
+        "outputId": "b5c66497-9313-4247-fd06-1966de345ff6"
+      },
+      "execution_count": 9,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "[NbConvertApp] WARNING | pattern '/content/*.ipynb' matched no files\n",
+            "This application is used to convert notebook files (*.ipynb)\n",
+            "        to various other formats.\n",
+            "\n",
+            "        WARNING: THE COMMANDLINE INTERFACE MAY CHANGE IN FUTURE RELEASES.\n",
+            "\n",
+            "Options\n",
+            "=======\n",
+            "The options below are convenience aliases to configurable class-options,\n",
+            "as listed in the \"Equivalent to\" description-line of the aliases.\n",
+            "To see all configurable class-options for some <cmd>, use:\n",
+            "    <cmd> --help-all\n",
+            "\n",
+            "--debug\n",
+            "    set log level to logging.DEBUG (maximize logging output)\n",
+            "    Equivalent to: [--Application.log_level=10]\n",
+            "--show-config\n",
+            "    Show the application's configuration (human-readable format)\n",
+            "    Equivalent to: [--Application.show_config=True]\n",
+            "--show-config-json\n",
+            "    Show the application's configuration (json format)\n",
+            "    Equivalent to: [--Application.show_config_json=True]\n",
+            "--generate-config\n",
+            "    generate default config file\n",
+            "    Equivalent to: [--JupyterApp.generate_config=True]\n",
+            "-y\n",
+            "    Answer yes to any questions instead of prompting.\n",
+            "    Equivalent to: [--JupyterApp.answer_yes=True]\n",
+            "--execute\n",
+            "    Execute the notebook prior to export.\n",
+            "    Equivalent to: [--ExecutePreprocessor.enabled=True]\n",
+            "--allow-errors\n",
+            "    Continue notebook execution even if one of the cells throws an error and include the error message in the cell output (the default behaviour is to abort conversion). This flag is only relevant if '--execute' was specified, too.\n",
+            "    Equivalent to: [--ExecutePreprocessor.allow_errors=True]\n",
+            "--stdin\n",
+            "    read a single notebook file from stdin. Write the resulting notebook with default basename 'notebook.*'\n",
+            "    Equivalent to: [--NbConvertApp.from_stdin=True]\n",
+            "--stdout\n",
+            "    Write notebook output to stdout instead of files.\n",
+            "    Equivalent to: [--NbConvertApp.writer_class=StdoutWriter]\n",
+            "--inplace\n",
+            "    Run nbconvert in place, overwriting the existing notebook (only\n",
+            "            relevant when converting to notebook format)\n",
+            "    Equivalent to: [--NbConvertApp.use_output_suffix=False --NbConvertApp.export_format=notebook --FilesWriter.build_directory=]\n",
+            "--clear-output\n",
+            "    Clear output of current file and save in place,\n",
+            "            overwriting the existing notebook.\n",
+            "    Equivalent to: [--NbConvertApp.use_output_suffix=False --NbConvertApp.export_format=notebook --FilesWriter.build_directory= --ClearOutputPreprocessor.enabled=True]\n",
+            "--coalesce-streams\n",
+            "    Coalesce consecutive stdout and stderr outputs into one stream (within each cell).\n",
+            "    Equivalent to: [--NbConvertApp.use_output_suffix=False --NbConvertApp.export_format=notebook --FilesWriter.build_directory= --CoalesceStreamsPreprocessor.enabled=True]\n",
+            "--no-prompt\n",
+            "    Exclude input and output prompts from converted document.\n",
+            "    Equivalent to: [--TemplateExporter.exclude_input_prompt=True --TemplateExporter.exclude_output_prompt=True]\n",
+            "--no-input\n",
+            "    Exclude input cells and output prompts from converted document.\n",
+            "            This mode is ideal for generating code-free reports.\n",
+            "    Equivalent to: [--TemplateExporter.exclude_output_prompt=True --TemplateExporter.exclude_input=True --TemplateExporter.exclude_input_prompt=True]\n",
+            "--allow-chromium-download\n",
+            "    Whether to allow downloading chromium if no suitable version is found on the system.\n",
+            "    Equivalent to: [--WebPDFExporter.allow_chromium_download=True]\n",
+            "--disable-chromium-sandbox\n",
+            "    Disable chromium security sandbox when converting to PDF..\n",
+            "    Equivalent to: [--WebPDFExporter.disable_sandbox=True]\n",
+            "--show-input\n",
+            "    Shows code input. This flag is only useful for dejavu users.\n",
+            "    Equivalent to: [--TemplateExporter.exclude_input=False]\n",
+            "--embed-images\n",
+            "    Embed the images as base64 dataurls in the output. This flag is only useful for the HTML/WebPDF/Slides exports.\n",
+            "    Equivalent to: [--HTMLExporter.embed_images=True]\n",
+            "--sanitize-html\n",
+            "    Whether the HTML in Markdown cells and cell outputs should be sanitized..\n",
+            "    Equivalent to: [--HTMLExporter.sanitize_html=True]\n",
+            "--log-level=<Enum>\n",
+            "    Set the log level by value or name.\n",
+            "    Choices: any of [0, 10, 20, 30, 40, 50, 'DEBUG', 'INFO', 'WARN', 'ERROR', 'CRITICAL']\n",
+            "    Default: 30\n",
+            "    Equivalent to: [--Application.log_level]\n",
+            "--config=<Unicode>\n",
+            "    Full path of a config file.\n",
+            "    Default: ''\n",
+            "    Equivalent to: [--JupyterApp.config_file]\n",
+            "--to=<Unicode>\n",
+            "    The export format to be used, either one of the built-in formats\n",
+            "            ['asciidoc', 'custom', 'html', 'latex', 'markdown', 'notebook', 'pdf', 'python', 'qtpdf', 'qtpng', 'rst', 'script', 'slides', 'webpdf']\n",
+            "            or a dotted object name that represents the import path for an\n",
+            "            ``Exporter`` class\n",
+            "    Default: ''\n",
+            "    Equivalent to: [--NbConvertApp.export_format]\n",
+            "--template=<Unicode>\n",
+            "    Name of the template to use\n",
+            "    Default: ''\n",
+            "    Equivalent to: [--TemplateExporter.template_name]\n",
+            "--template-file=<Unicode>\n",
+            "    Name of the template file to use\n",
+            "    Default: None\n",
+            "    Equivalent to: [--TemplateExporter.template_file]\n",
+            "--theme=<Unicode>\n",
+            "    Template specific theme(e.g. the name of a JupyterLab CSS theme distributed\n",
+            "    as prebuilt extension for the lab template)\n",
+            "    Default: 'light'\n",
+            "    Equivalent to: [--HTMLExporter.theme]\n",
+            "--sanitize_html=<Bool>\n",
+            "    Whether the HTML in Markdown cells and cell outputs should be sanitized.This\n",
+            "    should be set to True by nbviewer or similar tools.\n",
+            "    Default: False\n",
+            "    Equivalent to: [--HTMLExporter.sanitize_html]\n",
+            "--writer=<DottedObjectName>\n",
+            "    Writer class used to write the\n",
+            "                                        results of the conversion\n",
+            "    Default: 'FilesWriter'\n",
+            "    Equivalent to: [--NbConvertApp.writer_class]\n",
+            "--post=<DottedOrNone>\n",
+            "    PostProcessor class used to write the\n",
+            "                                        results of the conversion\n",
+            "    Default: ''\n",
+            "    Equivalent to: [--NbConvertApp.postprocessor_class]\n",
+            "--output=<Unicode>\n",
+            "    Overwrite base name use for output files.\n",
+            "                Supports pattern replacements '{notebook_name}'.\n",
+            "    Default: '{notebook_name}'\n",
+            "    Equivalent to: [--NbConvertApp.output_base]\n",
+            "--output-dir=<Unicode>\n",
+            "    Directory to write output(s) to. Defaults\n",
+            "                                  to output to the directory of each notebook. To recover\n",
+            "                                  previous default behaviour (outputting to the current\n",
+            "                                  working directory) use . as the flag value.\n",
+            "    Default: ''\n",
+            "    Equivalent to: [--FilesWriter.build_directory]\n",
+            "--reveal-prefix=<Unicode>\n",
+            "    The URL prefix for reveal.js (version 3.x).\n",
+            "            This defaults to the reveal CDN, but can be any url pointing to a copy\n",
+            "            of reveal.js.\n",
+            "            For speaker notes to work, this must be a relative path to a local\n",
+            "            copy of reveal.js: e.g., \"reveal.js\".\n",
+            "            If a relative path is given, it must be a subdirectory of the\n",
+            "            current directory (from which the server is run).\n",
+            "            See the usage documentation\n",
+            "            (https://nbconvert.readthedocs.io/en/latest/usage.html#reveal-js-html-slideshow)\n",
+            "            for more details.\n",
+            "    Default: ''\n",
+            "    Equivalent to: [--SlidesExporter.reveal_url_prefix]\n",
+            "--nbformat=<Enum>\n",
+            "    The nbformat version to write.\n",
+            "            Use this to downgrade notebooks.\n",
+            "    Choices: any of [1, 2, 3, 4]\n",
+            "    Default: 4\n",
+            "    Equivalent to: [--NotebookExporter.nbformat_version]\n",
+            "\n",
+            "Examples\n",
+            "--------\n",
+            "\n",
+            "    The simplest way to use nbconvert is\n",
+            "\n",
+            "            > jupyter nbconvert mynotebook.ipynb --to html\n",
+            "\n",
+            "            Options include ['asciidoc', 'custom', 'html', 'latex', 'markdown', 'notebook', 'pdf', 'python', 'qtpdf', 'qtpng', 'rst', 'script', 'slides', 'webpdf'].\n",
+            "\n",
+            "            > jupyter nbconvert --to latex mynotebook.ipynb\n",
+            "\n",
+            "            Both HTML and LaTeX support multiple output templates. LaTeX includes\n",
+            "            'base', 'article' and 'report'.  HTML includes 'basic', 'lab' and\n",
+            "            'classic'. You can specify the flavor of the format used.\n",
+            "\n",
+            "            > jupyter nbconvert --to html --template lab mynotebook.ipynb\n",
+            "\n",
+            "            You can also pipe the output to stdout, rather than a file\n",
+            "\n",
+            "            > jupyter nbconvert mynotebook.ipynb --stdout\n",
+            "\n",
+            "            PDF is generated via latex\n",
+            "\n",
+            "            > jupyter nbconvert mynotebook.ipynb --to pdf\n",
+            "\n",
+            "            You can get (and serve) a Reveal.js-powered slideshow\n",
+            "\n",
+            "            > jupyter nbconvert myslides.ipynb --to slides --post serve\n",
+            "\n",
+            "            Multiple notebooks can be given at the command line in a couple of\n",
+            "            different ways:\n",
+            "\n",
+            "            > jupyter nbconvert notebook*.ipynb\n",
+            "            > jupyter nbconvert notebook1.ipynb notebook2.ipynb\n",
+            "\n",
+            "            or you can specify the notebooks list in a config file, containing::\n",
+            "\n",
+            "                c.NbConvertApp.notebooks = [\"my_notebook.ipynb\"]\n",
+            "\n",
+            "            > jupyter nbconvert --config mycfg.py\n",
+            "\n",
+            "To see all available configurables, use `--help-all`.\n",
+            "\n",
+            "HTML file not created\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
